@@ -16,6 +16,7 @@
     <meta name="twitter:image" content="https://babajideowoyele.github.io/Babajide.jpg">
     <title>Babajide Alamu Owoyele</title>
     <link rel="canonical" href="https://babajideowoyele.github.io/">
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
 
     <!-- Set the theme before first paint so dark-mode visitors never see a white flash. -->
     <script>
@@ -116,6 +117,22 @@
             transition: background-color 200ms, color 200ms;
         }
 
+        /* ── Hero portrait ──
+           On phones the portrait leads, at a size that doesn't push the text
+           off-screen. From lg up it fills its column so the right-hand side
+           doesn't trail off into empty space below the image. ── */
+        .hero-portrait { order: -1; }
+        .hero-portrait img { width: 180px; }
+
+        @media (min-width: 640px) {
+            .hero-portrait img { width: 240px; }
+        }
+
+        @media (min-width: 1024px) {
+            .hero-portrait { order: 0; }
+            .hero-portrait img { width: 100%; }
+        }
+
         /* ── Skip link ── */
         .skip-link {
             position: absolute;
@@ -158,10 +175,18 @@
             border-radius: 100px;
             white-space: nowrap;
         }
+        /* Solid tags carry status only: funding, role, year, stage. */
         .tag-blue { background: var(--cds-tag-bg-blue); color: var(--cds-tag-text-blue); }
         .tag-teal { background: var(--cds-tag-bg-teal); color: var(--cds-tag-text-teal); }
         .tag-purple { background: var(--cds-tag-bg-purple); color: var(--cds-tag-text-purple); }
         .tag-gray { background: var(--cds-tag-bg-gray); color: var(--cds-tag-text-gray); }
+
+        /* Topic tags are outlined, so forty of them never compete with the text. */
+        .tag-topic {
+            background: transparent;
+            border: 1px solid var(--cds-border-subtle);
+            color: var(--cds-text-secondary);
+        }
 
         /* ── Carbon Tile ── */
         .cds-tile {
@@ -170,7 +195,6 @@
             padding: 1.5rem;
             transition: background-color 150ms;
         }
-        .cds-tile:hover { background: var(--cds-tile-hover); }
 
         /* ── Carbon Featured Tile ── */
         .cds-tile-featured {
@@ -178,6 +202,16 @@
             border-left: 3px solid var(--cds-link-primary);
             padding: 2rem;
         }
+
+        /* Smaller efforts: same family, visibly lighter, so the major grants
+           don't have to compete with a €10K seed project for attention. */
+        .cds-tile-compact {
+            background: transparent;
+            border-left-color: var(--cds-border-strong);
+            padding: 1.25rem 1.5rem;
+        }
+        .cds-tile-compact .heading-04 { font-size: 1.25rem; }
+        .cds-tile-compact .heading-03 { font-size: 1rem; }
 
         /* ── Layers & utilities ── */
         .bg-layer-01 { background: var(--cds-layer-01); }
@@ -312,7 +346,7 @@
 
         /* Grid */
         .grid-cols-1 { grid-template-columns: repeat(1, minmax(0, 1fr)); }
-        .grid-cols-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+        .grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 
         /* Sizing */
         .w-full { width: 100%; }
@@ -372,11 +406,9 @@
         .font-semibold { font-weight: 600; }
         .tracking-wide { letter-spacing: 0.025em; }
 
-        /* Tile links inherit their surrounding colour rather than reading as links */
-        .tile-link { text-decoration: none; color: inherit; }
-
         @media (min-width: 640px) {
             .sm\:grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+            .sm\:grid-cols-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
         }
 
         @media (min-width: 768px) {
@@ -637,10 +669,10 @@
                             </div>
                         </div>
                     </div>
-                    <div class="lg:col-span-4 flex justify-center lg:justify-end">
+                    <div class="lg:col-span-4 hero-portrait flex justify-center lg:justify-end">
                         <img src="Babajide.jpg"
                              alt="Portrait of Babajide Alamu Owoyele"
-                             class="w-72 h-auto border-token"
+                             class="h-auto border-token"
                              fetchpriority="high">
                     </div>
                 </div>
@@ -653,36 +685,36 @@
                 <p class="label-01 mb-2">Research Areas</p>
                 <h2 class="heading-05 mb-10">What I work on</h2>
                 <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-px grid-gap-border">
-                    <a href="#tools" class="cds-tile tile-link block">
+                    <article class="cds-tile">
                         <svg class="pictogram" aria-hidden="true"><use href="#picto-view"/></svg>
                         <h3 class="heading-03 mb-3">Multimodal Analytics</h3>
                         <p class="body-01 text-secondary">Computational frameworks for gesture, speech, and visual data in collaborative settings. Co-speech gesture detection and kinematic analysis from video.</p>
-                    </a>
-                    <a href="#work" class="cds-tile tile-link block">
+                    </article>
+                    <article class="cds-tile">
                         <svg class="pictogram" aria-hidden="true"><use href="#picto-tool"/></svg>
                         <h3 class="heading-03 mb-3">Design Science Research</h3>
                         <p class="body-01 text-secondary">Creating innovative artifacts that bridge academic theory with practical solutions for complex social systems and sustainability challenges.</p>
-                    </a>
-                    <a href="#publications" class="cds-tile tile-link block">
+                    </article>
+                    <article class="cds-tile">
                         <svg class="pictogram" aria-hidden="true"><use href="#picto-earth"/></svg>
                         <h3 class="heading-03 mb-3">Systems Level Transformations</h3>
                         <p class="body-01 text-secondary">Computational methods to understand how actors and concepts enact social systems that accelerate or decelerate sustainability at scale.</p>
-                    </a>
-                    <a href="#work" class="cds-tile tile-link block">
+                    </article>
+                    <article class="cds-tile">
                         <svg class="pictogram" aria-hidden="true"><use href="#picto-shield"/></svg>
                         <h3 class="heading-03 mb-3">AI Ethics &amp; Privacy</h3>
                         <p class="body-01 text-secondary">MaskingOPS — operational layer over MaskAnyone and MaskBench — embeds dashboards and archiving steps into the de-identification workflow, maximising collaboration potential while protecting participant privacy.</p>
-                    </a>
-                    <a href="#work" class="cds-tile tile-link block">
+                    </article>
+                    <article class="cds-tile">
                         <svg class="pictogram" aria-hidden="true"><use href="#picto-group"/></svg>
                         <h3 class="heading-03 mb-3">Community Building</h3>
                         <p class="body-01 text-secondary">Leading collaborative platforms that democratize access to multimodal research tools and foster international scientific communities.</p>
-                    </a>
-                    <a href="#publications" class="cds-tile tile-link block">
+                    </article>
+                    <article class="cds-tile">
                         <svg class="pictogram" aria-hidden="true"><use href="#picto-network"/></svg>
                         <h3 class="heading-03 mb-3">Actor Role Cartography</h3>
                         <p class="body-01 text-secondary">Mapping role plurality and interconnectedness in multi-actor constellations using network analysis and computational text methods.</p>
-                    </a>
+                    </article>
                 </div>
             </div>
         </section>
@@ -737,10 +769,10 @@
                         </div>
                     </div>
                     <div class="flex flex-wrap gap-2 mb-4">
-                        <span class="cds-tag tag-blue">Privacy Tech</span>
-                        <span class="cds-tag tag-teal">Open Science</span>
-                        <span class="cds-tag tag-purple">Training</span>
-                        <span class="cds-tag tag-gray">GDPR</span>
+                        <span class="cds-tag tag-topic">Privacy Tech</span>
+                        <span class="cds-tag tag-topic">Open Science</span>
+                        <span class="cds-tag tag-topic">Training</span>
+                        <span class="cds-tag tag-topic">GDPR</span>
                     </div>
                     <p class="body-01 text-secondary">
                         Partners: VU Amsterdam, UvA, EUR, University of Groningen, Tilburg University, SURF, DANS
@@ -806,11 +838,11 @@
                         </div>
                     </div>
                     <div class="flex flex-wrap gap-2 mb-4">
-                        <span class="cds-tag tag-blue">Multimodal AI</span>
-                        <span class="cds-tag tag-teal">Computer Vision</span>
-                        <span class="cds-tag tag-purple">NLP</span>
-                        <span class="cds-tag tag-gray">Privacy Tech</span>
-                        <span class="cds-tag tag-teal">Open Source</span>
+                        <span class="cds-tag tag-topic">Multimodal AI</span>
+                        <span class="cds-tag tag-topic">Computer Vision</span>
+                        <span class="cds-tag tag-topic">NLP</span>
+                        <span class="cds-tag tag-topic">Privacy Tech</span>
+                        <span class="cds-tag tag-topic">Open Source</span>
                     </div>
                     <p class="body-01 text-secondary">
                         Collaboration: Radboud University, Hasso Plattner Institute &middot;
@@ -869,11 +901,11 @@
                         </div>
                     </div>
                     <div class="flex flex-wrap gap-2 mb-4">
-                        <span class="cds-tag tag-blue">Emergency Services</span>
-                        <span class="cds-tag tag-teal">Multimodal Reconstruction</span>
-                        <span class="cds-tag tag-purple">Crisis Informatics</span>
-                        <span class="cds-tag tag-gray">Privacy-Preserving</span>
-                        <span class="cds-tag tag-teal">Climate Resilience</span>
+                        <span class="cds-tag tag-topic">Emergency Services</span>
+                        <span class="cds-tag tag-topic">Multimodal Reconstruction</span>
+                        <span class="cds-tag tag-topic">Crisis Informatics</span>
+                        <span class="cds-tag tag-topic">Privacy-Preserving</span>
+                        <span class="cds-tag tag-topic">Climate Resilience</span>
                     </div>
                     <p class="body-01 text-secondary">
                         Partner: <a href="https://vr-rr.nl/" target="_blank" rel="noopener noreferrer" class="cds-link">Brandweer Rotterdam-Rijnmond<svg class="icon inline-block ml-1" width="12" height="12" aria-hidden="true"><use href="#icon-launch"/></svg></a> &middot; Co-PI: Wim Pouw (Tilburg University)
@@ -881,7 +913,7 @@
                 </article>
 
                 <!-- Featured: REDES -->
-                <article class="cds-tile-featured mb-8">
+                <article class="cds-tile-featured cds-tile-compact mb-8">
                     <div class="flex items-start gap-4 mb-4">
                         <svg class="pictogram mt-1" aria-hidden="true"><use href="#picto-view"/></svg>
                         <div class="flex-1">
@@ -900,30 +932,11 @@
                         Develops community standards for responsible masking in high-stakes surveillance contexts,
                         bridging technical capabilities with ethical frameworks for operational video data.
                     </p>
-                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
-                        <div>
-                            <p class="label-01 mb-2">Scope</p>
-                            <ul class="body-01 text-secondary space-y-1">
-                                <li>Responsible masking guidelines</li>
-                                <li>Stakeholder co-design</li>
-                                <li>Operational video ethics frameworks</li>
-                                <li>Community standard development</li>
-                            </ul>
-                        </div>
-                        <div>
-                            <p class="label-01 mb-2">Domain</p>
-                            <ul class="body-01 text-secondary space-y-1">
-                                <li>Safety-critical video environments</li>
-                                <li>Privacy-preserving surveillance</li>
-                                <li>Policy &amp; governance alignment</li>
-                            </ul>
-                        </div>
-                    </div>
                     <div class="flex flex-wrap gap-2 mb-4">
-                        <span class="cds-tag tag-blue">Privacy</span>
-                        <span class="cds-tag tag-teal">AI Ethics</span>
-                        <span class="cds-tag tag-purple">Policy</span>
-                        <span class="cds-tag tag-gray">Surveillance</span>
+                        <span class="cds-tag tag-topic">Privacy</span>
+                        <span class="cds-tag tag-topic">AI Ethics</span>
+                        <span class="cds-tag tag-topic">Policy</span>
+                        <span class="cds-tag tag-topic">Surveillance</span>
                     </div>
                     <p class="body-01 text-secondary">
                         Collaboration: Tilburg University &middot; TSHD &middot; PI: Wim Pouw
@@ -931,7 +944,7 @@
                 </article>
 
                 <!-- Featured: Object Annotator -->
-                <article class="cds-tile-featured mb-8">
+                <article class="cds-tile-featured cds-tile-compact mb-8">
                     <div class="flex items-start gap-4 mb-4">
                         <svg class="pictogram mt-1" aria-hidden="true"><use href="#picto-cube"/></svg>
                         <div class="flex-1">
@@ -951,30 +964,11 @@
                         gesture, action, and communication studies &mdash; filling a gap in the EnvisionBOX
                         ecosystem between raw video capture and kinematic analysis.
                     </p>
-                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
-                        <div>
-                            <p class="label-01 mb-2">Capabilities</p>
-                            <ul class="body-01 text-secondary space-y-1">
-                                <li>Frame-level object annotation</li>
-                                <li>Integration with SMASH event log</li>
-                                <li>Cross-corpus annotation schema</li>
-                                <li>Support for infant-caregiver object interaction research</li>
-                            </ul>
-                        </div>
-                        <div>
-                            <p class="label-01 mb-2">Context</p>
-                            <ul class="body-01 text-secondary space-y-1">
-                                <li>Donders Institute Cross-Centre Collaboration Fund</li>
-                                <li>Bridges Donders cognitive neuroscience and CLS language research</li>
-                                <li>Feeds into EnvisionBOX gesture classification challenge</li>
-                            </ul>
-                        </div>
-                    </div>
                     <div class="flex flex-wrap gap-2 mb-4">
-                        <span class="cds-tag tag-blue">Computer Vision</span>
-                        <span class="cds-tag tag-teal">Annotation</span>
-                        <span class="cds-tag tag-purple">Open Source</span>
-                        <span class="cds-tag tag-gray">Multimodal</span>
+                        <span class="cds-tag tag-topic">Computer Vision</span>
+                        <span class="cds-tag tag-topic">Annotation</span>
+                        <span class="cds-tag tag-topic">Open Source</span>
+                        <span class="cds-tag tag-topic">Multimodal</span>
                     </div>
                     <p class="body-01 text-secondary">
                         Collaboration: Donders Institute &middot; Co-PI: Wim Pouw (Tilburg / Donders) &middot;
@@ -989,7 +983,7 @@
                 </article>
 
                 <!-- Featured: EnvisionBOX -->
-                <article class="cds-tile-featured mb-12">
+                <article class="cds-tile-featured cds-tile-compact mb-12">
                     <div class="flex items-start gap-4 mb-4">
                         <svg class="pictogram mt-1" aria-hidden="true"><use href="#picto-cube"/></svg>
                         <div class="flex-1">
@@ -1007,31 +1001,11 @@
                         Community-driven platform for sharing multimodal data analysis solutions. Leading development of
                         open-source tools that lower entry barriers for newcomers in multimodal signal processing.
                     </p>
-                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
-                        <div>
-                            <p class="label-01 mb-2">Mission</p>
-                            <ul class="body-01 text-secondary space-y-1">
-                                <li>Increase research transparency &amp; reproducibility</li>
-                                <li>Lower entry barriers for newcomers</li>
-                                <li>Foster international collaboration</li>
-                                <li>Democratize multimodal research tools</li>
-                            </ul>
-                        </div>
-                        <div>
-                            <p class="label-01 mb-2">Community Impact</p>
-                            <ul class="body-01 text-secondary space-y-1">
-                                <li>Teaching modules &amp; dynamic dashboards</li>
-                                <li>Full body tracking with MediaPipe</li>
-                                <li>International research collaboration</li>
-                                <li>Educational platform serving globally</li>
-                            </ul>
-                        </div>
-                    </div>
                     <div class="flex flex-wrap gap-2 mb-4">
-                        <span class="cds-tag tag-blue">Community</span>
-                        <span class="cds-tag tag-teal">Open Science</span>
-                        <span class="cds-tag tag-purple">Education</span>
-                        <span class="cds-tag tag-gray">Platform</span>
+                        <span class="cds-tag tag-topic">Community</span>
+                        <span class="cds-tag tag-topic">Open Science</span>
+                        <span class="cds-tag tag-topic">Education</span>
+                        <span class="cds-tag tag-topic">Platform</span>
                     </div>
                     <p class="body-01 text-secondary">
                         Team: Cognitive scientists, AI researchers, linguists across Europe &middot;
@@ -1060,9 +1034,9 @@
                             </div>
                             <p class="body-01 text-secondary mb-3">Computational framework for co-speech gesture detection and kinematic analysis in multimodal communication research.</p>
                             <div class="flex flex-wrap gap-2 mb-3">
-                                <span class="cds-tag tag-blue">Python</span>
-                                <span class="cds-tag tag-teal">Computer Vision</span>
-                                <span class="cds-tag tag-purple">Machine Learning</span>
+                                <span class="cds-tag tag-topic">Python</span>
+                                <span class="cds-tag tag-topic">Computer Vision</span>
+                                <span class="cds-tag tag-topic">Machine Learning</span>
                             </div>
                             <a href="https://doi.org/10.31234/osf.io/psg5f_v1" target="_blank" rel="noopener noreferrer" class="cds-link body-01">
                                 Preprint<svg class="icon inline-block ml-1" width="12" height="12" aria-hidden="true"><use href="#icon-launch"/></svg>
@@ -1077,7 +1051,7 @@
                                 <span class="cds-tag tag-gray mt-1 md:mt-0">2024</span>
                             </div>
                             <p class="body-01 text-secondary mb-3">Four masking strategies — each a different point on the privacy–analytic utility spectrum. The key finding: masking is not only a tradeoff. In cluttered scenes, contour and solid fill overlays reduce visual noise enough that pose estimation and scene reconstruction actually <em>improve</em> — privacy and analytic quality as complements, not competitors. Blur and pixelation protect identity most aggressively at higher utility cost; contour overlays preserve the kinematic and gestural structure that behavioural analysis depends on.</p>
-                            <div class="grid grid-cols-4 gap-1 mb-3">
+                            <div class="grid grid-cols-2 sm:grid-cols-4 gap-1 mb-3">
                                 <figure class="m-0">
                                     <img src="assets/screenshots/maskanyone-blur-demo.jpg" alt="Blur" class="w-full border-token" style="height:90px;object-fit:cover;" loading="lazy">
                                     <figcaption class="label-01 text-center mt-1" style="font-size:10px;">Blur</figcaption>
@@ -1096,9 +1070,9 @@
                                 </figure>
                             </div>
                             <div class="flex flex-wrap gap-2 mb-3">
-                                <span class="cds-tag tag-teal">Privacy</span>
-                                <span class="cds-tag tag-purple">Data Ethics</span>
-                                <span class="cds-tag tag-gray">Research Tools</span>
+                                <span class="cds-tag tag-topic">Privacy</span>
+                                <span class="cds-tag tag-topic">Data Ethics</span>
+                                <span class="cds-tag tag-topic">Research Tools</span>
                             </div>
                             <a href="https://github.com/MaskAnyone/MaskAnyone" target="_blank" rel="noopener noreferrer" class="cds-link body-01">
                                 GitHub<svg class="icon inline-block ml-1" width="12" height="12" aria-hidden="true"><use href="#icon-launch"/></svg>
@@ -1115,9 +1089,9 @@
                             <p class="body-01 text-secondary mb-3">Benchmark framework that quantifies how masking affects analytic utility — pose estimation accuracy, kinematic fidelity, gesture timing. The evidence shows that certain strategies don't merely preserve utility: they improve it, as contour and solid fill overlays reduce visual clutter that otherwise degrades pose estimators and scene reconstruction. Gives researchers an evidence base for strategy selection. With Tim Riedel, Zainab Zafari, Sharjeel Shaikh, Wim Pouw, Gerard de Melo.</p>
                             <img src="assets/screenshots/maskbench-workflow.png" alt="MaskBench system architecture: Dataset, Inference Engine, Evaluator, Visualizer pipeline" class="w-full border-token mb-3" style="max-height:180px;object-fit:contain;background:#f4f4f4;" loading="lazy">
                             <div class="flex flex-wrap gap-2 mb-3">
-                                <span class="cds-tag tag-blue">Benchmarking</span>
-                                <span class="cds-tag tag-teal">Computer Vision</span>
-                                <span class="cds-tag tag-purple">Privacy</span>
+                                <span class="cds-tag tag-topic">Benchmarking</span>
+                                <span class="cds-tag tag-topic">Computer Vision</span>
+                                <span class="cds-tag tag-topic">Privacy</span>
                             </div>
                             <a href="https://github.com/maskbench/maskbench" target="_blank" rel="noopener noreferrer" class="cds-link body-01">
                                 GitHub<svg class="icon inline-block ml-1" width="12" height="12" aria-hidden="true"><use href="#icon-launch"/></svg>
@@ -1133,10 +1107,10 @@
                             </div>
                             <p class="body-01 text-secondary mb-3">Open-source standardized pipeline for equitable observations of interactive behavioral dynamics. Processes video recordings through YOLOv8 pose estimation, signal processing, movement smoothness extraction, and non-linear dynamical systems analysis.</p>
                             <div class="flex flex-wrap gap-2 mb-3">
-                                <span class="cds-tag tag-blue">Python</span>
-                                <span class="cds-tag tag-teal">Pose Estimation</span>
-                                <span class="cds-tag tag-purple">Time Series</span>
-                                <span class="cds-tag tag-gray">R</span>
+                                <span class="cds-tag tag-topic">Python</span>
+                                <span class="cds-tag tag-topic">Pose Estimation</span>
+                                <span class="cds-tag tag-topic">Time Series</span>
+                                <span class="cds-tag tag-topic">R</span>
                             </div>
                             <a href="https://github.com/WimPouw/InterPerDynPipeline" target="_blank" rel="noopener noreferrer" class="cds-link body-01">
                                 GitHub<svg class="icon inline-block ml-1" width="12" height="12" aria-hidden="true"><use href="#icon-launch"/></svg>
