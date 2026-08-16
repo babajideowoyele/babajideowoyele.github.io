@@ -3,32 +3,32 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Babajide Alamu Owoyele — Postdoctoral researcher in multimodal analytics, design science, and systems level transformations at Radboud University CLS and Hasso Plattner Institute.">
+    <meta name="description" content="Babajide Alamu Owoyele — Design scientist working on multimodal analytics, design science, and systems level transformations at Radboud University CLS and Hasso Plattner Institute.">
     <meta name="theme-color" content="#161616">
     <meta property="og:title" content="Babajide Alamu Owoyele">
-    <meta property="og:description" content="Postdoctoral researcher in multimodal analytics, design science, and systems level transformations at Radboud University CLS and Hasso Plattner Institute.">
+    <meta property="og:description" content="Design scientist working on multimodal analytics, design science, and systems level transformations at Radboud University CLS and Hasso Plattner Institute.">
     <meta property="og:type" content="profile">
     <meta property="og:url" content="https://babajideowoyele.github.io">
     <meta property="og:image" content="https://babajideowoyele.github.io/Babajide.jpg">
     <meta name="twitter:card" content="summary">
     <meta name="twitter:title" content="Babajide Alamu Owoyele">
-    <meta name="twitter:description" content="Postdoctoral researcher in multimodal analytics, design science, and systems level transformations at Radboud University CLS and Hasso Plattner Institute.">
+    <meta name="twitter:description" content="Design scientist working on multimodal analytics, design science, and systems level transformations at Radboud University CLS and Hasso Plattner Institute.">
     <meta name="twitter:image" content="https://babajideowoyele.github.io/Babajide.jpg">
     <title>Babajide Alamu Owoyele</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="canonical" href="https://babajideowoyele.github.io/">
+
+    <!-- Set the theme before first paint so dark-mode visitors never see a white flash. -->
     <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    fontFamily: {
-                        sans: ['IBM Plex Sans', 'sans-serif'],
-                        mono: ['IBM Plex Mono', 'monospace'],
-                    }
-                }
-            }
-        }
+        (function () {
+            var saved = localStorage.getItem('theme');
+            var theme = saved || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+            document.documentElement.setAttribute('data-theme', theme);
+        })();
     </script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
     <style>
         /* ── Carbon Design Tokens ── */
         :root {
@@ -93,11 +93,42 @@
             --cds-icon-secondary: #c6c6c6;
         }
 
+        /* ── Reset ── */
+        *, *::before, *::after { box-sizing: border-box; }
+        body, h1, h2, h3, h4, h5, h6, p, ul, ol, figure, figcaption, blockquote {
+            margin: 0;
+        }
+        h1, h2, h3, h4, h5, h6 { font-size: inherit; font-weight: inherit; }
+        ul, ol { list-style: none; padding: 0; }
+        a { color: inherit; text-decoration: inherit; }
+        img, svg { display: block; }
+        img { max-width: 100%; }
+        button { font: inherit; margin: 0; }
+
         /* ── Base ── */
         body {
             background: var(--cds-background);
             color: var(--cds-text-primary);
+            font-family: 'IBM Plex Sans', sans-serif;
+            line-height: 1.5;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
             transition: background-color 200ms, color 200ms;
+        }
+
+        /* ── Skip link ── */
+        .skip-link {
+            position: absolute;
+            left: -9999px;
+            top: 0;
+            z-index: 100;
+            padding: 0.75rem 1rem;
+            background: var(--cds-link-primary);
+            color: #ffffff;
+            font-size: 0.875rem;
+        }
+        .skip-link:focus {
+            left: 0;
         }
 
         .section { scroll-margin-top: 48px; }
@@ -150,10 +181,7 @@
 
         /* ── Layers & utilities ── */
         .bg-layer-01 { background: var(--cds-layer-01); }
-        .bg-surface { background: var(--cds-background); }
-        .text-primary { color: var(--cds-text-primary); }
         .text-secondary { color: var(--cds-text-secondary); }
-        .border-subtle { border-color: var(--cds-border-subtle); }
         .border-token { border: 1px solid var(--cds-border-subtle); }
         .grid-gap-border { background: var(--cds-border-subtle); }
         .border-top-subtle { border-top: 1px solid var(--cds-border-subtle); }
@@ -179,7 +207,6 @@
         .heading-05 { font-size: 2rem; line-height: 1.25; font-weight: 400; }
         .heading-04 { font-size: 1.75rem; line-height: 1.29; font-weight: 400; }
         .heading-03 { font-size: 1.25rem; line-height: 1.4; font-weight: 400; }
-        .heading-02 { font-size: 1rem; line-height: 1.375; font-weight: 600; }
         .body-02 { font-size: 1rem; line-height: 1.5; }
         .body-01 { font-size: 0.875rem; line-height: 1.43; }
         .label-01 {
@@ -253,9 +280,123 @@
         @media (max-width: 768px) {
             .heading-07 { font-size: 2.25rem; line-height: 1.15; }
         }
+
+        /* ── Utilities ──
+           Replaces the handful of Tailwind classes this page used, so the site
+           has no build step and no third-party CSS dependency at runtime. ── */
+
+        /* Display & position */
+        .block { display: block; }
+        .inline-block { display: inline-block; vertical-align: middle; }
+        .flex { display: flex; }
+        .grid { display: grid; }
+        .hidden { display: none; }
+        .fixed { position: fixed; }
+        .z-50 { z-index: 50; }
+
+        /* Flexbox */
+        .flex-1 { flex: 1 1 0%; }
+        .flex-col { flex-direction: column; }
+        .flex-wrap { flex-wrap: wrap; }
+        .items-start { align-items: flex-start; }
+        .items-center { align-items: center; }
+        .justify-center { justify-content: center; }
+        .justify-between { justify-content: space-between; }
+
+        /* Grid */
+        .grid-cols-1 { grid-template-columns: repeat(1, minmax(0, 1fr)); }
+        .grid-cols-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+
+        /* Sizing */
+        .w-full { width: 100%; }
+        .w-72 { width: 18rem; }
+        .h-full { height: 100%; }
+        .h-auto { height: auto; }
+        .max-w-screen-xl { max-width: 1280px; }
+        .max-w-2xl { max-width: 42rem; }
+
+        /* Gap */
+        .gap-px { gap: 1px; }
+        .gap-1 { gap: 0.25rem; }
+        .gap-2 { gap: 0.5rem; }
+        .gap-3 { gap: 0.75rem; }
+        .gap-4 { gap: 1rem; }
+        .gap-6 { gap: 1.5rem; }
+        .gap-8 { gap: 2rem; }
+        .gap-12 { gap: 3rem; }
+        .gap-x-4 { column-gap: 1rem; }
+        .gap-y-1 { row-gap: 0.25rem; }
+
+        /* Margin */
+        .m-0 { margin: 0; }
+        .mx-auto { margin-left: auto; margin-right: auto; }
+        .ml-auto { margin-left: auto; }
+        .ml-1 { margin-left: 0.25rem; }
+        .mb-0 { margin-bottom: 0; }
+        .mb-1 { margin-bottom: 0.25rem; }
+        .mb-2 { margin-bottom: 0.5rem; }
+        .mb-3 { margin-bottom: 0.75rem; }
+        .mb-4 { margin-bottom: 1rem; }
+        .mb-6 { margin-bottom: 1.5rem; }
+        .mb-8 { margin-bottom: 2rem; }
+        .mb-10 { margin-bottom: 2.5rem; }
+        .mb-12 { margin-bottom: 3rem; }
+        .mt-1 { margin-top: 0.25rem; }
+        .mt-2 { margin-top: 0.5rem; }
+        .mt-3 { margin-top: 0.75rem; }
+
+        /* Stacked spacing */
+        .space-y-1 > * + * { margin-top: 0.25rem; }
+        .space-y-3 > * + * { margin-top: 0.75rem; }
+        .space-y-6 > * + * { margin-top: 1.5rem; }
+
+        /* Padding */
+        .px-2 { padding-left: 0.5rem; padding-right: 0.5rem; }
+        .px-4 { padding-left: 1rem; padding-right: 1rem; }
+        .py-6 { padding-top: 1.5rem; padding-bottom: 1.5rem; }
+        .py-16 { padding-top: 4rem; padding-bottom: 4rem; }
+        .pt-12 { padding-top: 3rem; }
+
+        /* Typography */
+        .text-sm { font-size: 0.875rem; line-height: 1.25rem; }
+        .text-center { text-align: center; }
+        .font-mono { font-family: 'IBM Plex Mono', monospace; }
+        .font-medium { font-weight: 500; }
+        .font-semibold { font-weight: 600; }
+        .tracking-wide { letter-spacing: 0.025em; }
+
+        /* Tile links inherit their surrounding colour rather than reading as links */
+        .tile-link { text-decoration: none; color: inherit; }
+
+        @media (min-width: 640px) {
+            .sm\:grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        }
+
+        @media (min-width: 768px) {
+            .md\:flex { display: flex; }
+            .md\:hidden { display: none; }
+            .md\:flex-row { flex-direction: row; }
+            .md\:items-start { align-items: flex-start; }
+            .md\:items-center { align-items: center; }
+            .md\:justify-between { justify-content: space-between; }
+            .md\:grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+            .md\:py-24 { padding-top: 6rem; padding-bottom: 6rem; }
+            .md\:mt-0 { margin-top: 0; }
+        }
+
+        @media (min-width: 1024px) {
+            .lg\:px-8 { padding-left: 2rem; padding-right: 2rem; }
+            .lg\:justify-end { justify-content: flex-end; }
+            .lg\:grid-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+            .lg\:grid-cols-12 { grid-template-columns: repeat(12, minmax(0, 1fr)); }
+            .lg\:col-span-8 { grid-column: span 8 / span 8; }
+            .lg\:col-span-4 { grid-column: span 4 / span 4; }
+        }
     </style>
 </head>
-<body class="font-sans antialiased">
+<body>
+
+    <a href="#main" class="skip-link">Skip to main content</a>
 
     <!-- ── SVG Icon Sprite ── -->
     <svg xmlns="http://www.w3.org/2000/svg" class="svg-sprite" aria-hidden="true">
@@ -400,8 +541,8 @@
     </svg>
 
     <!-- ── Carbon UI Shell Header ── -->
-    <header class="cds-header fixed w-full z-50" role="banner">
-        <nav class="h-full flex items-center justify-between px-4 lg:px-8 max-w-screen-xl mx-auto" role="navigation" aria-label="Main navigation">
+    <header class="cds-header fixed w-full z-50">
+        <nav class="h-full flex items-center justify-between px-4 lg:px-8 max-w-screen-xl mx-auto" aria-label="Main navigation">
             <a href="#" class="font-mono text-sm tracking-wide px-2 h-full flex items-center" aria-label="Home">
                 BABAJIDE OWOYELE
             </a>
@@ -412,7 +553,6 @@
                     <a href="#work" class="text-sm px-4 h-full flex items-center">Projects</a>
                     <a href="#tools" class="text-sm px-4 h-full flex items-center">Tools</a>
                     <a href="#publications" class="text-sm px-4 h-full flex items-center">Publications</a>
-                    <a href="dsr.html" class="text-sm px-4 h-full flex items-center">DSR</a>
                     <a href="#contact" class="text-sm px-4 h-full flex items-center">Contact</a>
                 </div>
                 <button
@@ -435,18 +575,17 @@
                 </button>
             </div>
         </nav>
-        <div id="mobile-menu" class="mobile-nav hidden md:hidden" role="menu" aria-label="Mobile navigation">
-            <a href="#about" role="menuitem">About</a>
-            <a href="#research" role="menuitem">Research</a>
-            <a href="#work" role="menuitem">Projects</a>
-            <a href="#tools" role="menuitem">Tools</a>
-            <a href="#publications" role="menuitem">Publications</a>
-            <a href="dsr.html" role="menuitem">DSR</a>
-            <a href="#contact" role="menuitem">Contact</a>
-        </div>
+        <nav id="mobile-menu" class="mobile-nav hidden md:hidden" aria-label="Mobile navigation">
+            <a href="#about">About</a>
+            <a href="#research">Research</a>
+            <a href="#work">Projects</a>
+            <a href="#tools">Tools</a>
+            <a href="#publications">Publications</a>
+            <a href="#contact">Contact</a>
+        </nav>
     </header>
 
-    <main class="pt-12" role="main">
+    <main id="main" class="pt-12">
 
         <!-- ── Hero / About ── -->
         <section id="about" class="section py-16 md:py-24">
@@ -495,7 +634,7 @@
                         <img src="Babajide.jpg"
                              alt="Portrait of Babajide Alamu Owoyele"
                              class="w-72 h-auto border-token"
-                             loading="lazy">
+                             fetchpriority="high">
                     </div>
                 </div>
             </div>
@@ -507,32 +646,32 @@
                 <p class="label-01 mb-2">Research Areas</p>
                 <h2 class="heading-05 mb-10">What I work on</h2>
                 <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-px grid-gap-border">
-                    <a href="#tools" class="cds-tile block" style="text-decoration:none;color:inherit;" role="article">
+                    <a href="#tools" class="cds-tile tile-link block">
                         <svg class="pictogram" aria-hidden="true"><use href="#picto-view"/></svg>
                         <h3 class="heading-03 mb-3">Multimodal Analytics</h3>
                         <p class="body-01 text-secondary">Computational frameworks for gesture, speech, and visual data in collaborative settings. Co-speech gesture detection and kinematic analysis from video.</p>
                     </a>
-                    <a href="dsr.html" class="cds-tile block" style="text-decoration:none;color:inherit;" role="article">
+                    <a href="#work" class="cds-tile tile-link block">
                         <svg class="pictogram" aria-hidden="true"><use href="#picto-tool"/></svg>
                         <h3 class="heading-03 mb-3">Design Science Research</h3>
                         <p class="body-01 text-secondary">Creating innovative artifacts that bridge academic theory with practical solutions for complex social systems and sustainability challenges.</p>
                     </a>
-                    <a href="#publications" class="cds-tile block" style="text-decoration:none;color:inherit;" role="article">
+                    <a href="#publications" class="cds-tile tile-link block">
                         <svg class="pictogram" aria-hidden="true"><use href="#picto-earth"/></svg>
                         <h3 class="heading-03 mb-3">Systems Level Transformations</h3>
                         <p class="body-01 text-secondary">Computational methods to understand how actors and concepts enact social systems that accelerate or decelerate sustainability at scale.</p>
                     </a>
-                    <a href="#work" class="cds-tile block" style="text-decoration:none;color:inherit;" role="article">
+                    <a href="#work" class="cds-tile tile-link block">
                         <svg class="pictogram" aria-hidden="true"><use href="#picto-shield"/></svg>
                         <h3 class="heading-03 mb-3">AI Ethics &amp; Privacy</h3>
                         <p class="body-01 text-secondary">MaskingOPS — operational layer over MaskAnyone and MaskBench — embeds dashboards and archiving steps into the de-identification workflow, maximising collaboration potential while protecting participant privacy.</p>
                     </a>
-                    <a href="#work" class="cds-tile block" style="text-decoration:none;color:inherit;" role="article">
+                    <a href="#work" class="cds-tile tile-link block">
                         <svg class="pictogram" aria-hidden="true"><use href="#picto-group"/></svg>
                         <h3 class="heading-03 mb-3">Community Building</h3>
                         <p class="body-01 text-secondary">Leading collaborative platforms that democratize access to multimodal research tools and foster international scientific communities.</p>
                     </a>
-                    <a href="#publications" class="cds-tile block" style="text-decoration:none;color:inherit;" role="article">
+                    <a href="#publications" class="cds-tile tile-link block">
                         <svg class="pictogram" aria-hidden="true"><use href="#picto-network"/></svg>
                         <h3 class="heading-03 mb-3">Actor Role Cartography</h3>
                         <p class="body-01 text-secondary">Mapping role plurality and interconnectedness in multi-actor constellations using network analysis and computational text methods.</p>
@@ -554,7 +693,7 @@
                         <div class="flex-1">
                             <div class="flex flex-col md:flex-row md:items-center md:justify-between">
                                 <h3 class="heading-04 font-semibold">SYNAPSIS</h3>
-                                <div class="flex gap-2 mt-2 md:mt-0">
+                                <div class="flex flex-wrap gap-2 mt-2 md:mt-0">
                                     <span class="cds-tag tag-blue">NWO Funded &middot; &euro;250K</span>
                                     <span class="cds-tag tag-purple">PI</span>
                                     <span class="cds-tag tag-gray">2025&ndash;2027</span>
@@ -625,7 +764,7 @@
                         <div class="flex-1">
                             <div class="flex flex-col md:flex-row md:items-center md:justify-between">
                                 <h3 class="heading-04 font-semibold">SMASH</h3>
-                                <div class="flex gap-2 mt-2 md:mt-0">
+                                <div class="flex flex-wrap gap-2 mt-2 md:mt-0">
                                     <span class="cds-tag tag-blue">NWO Funded &middot; &euro;50K</span>
                                     <span class="cds-tag tag-gray">2024&ndash;Jun 2026</span>
                                     <span class="cds-tag tag-gray">Concluded</span>
@@ -683,47 +822,54 @@
                         <div class="flex-1">
                             <div class="flex flex-col md:flex-row md:items-center md:justify-between">
                                 <h3 class="heading-04 font-semibold">SMASHFIRE</h3>
-                                <div class="flex gap-2 mt-2 md:mt-0">
+                                <div class="flex flex-wrap gap-2 mt-2 md:mt-0">
                                     <span class="cds-tag tag-blue">NWO Impact Explorer &middot; &euro;30K</span>
                                     <span class="cds-tag tag-gray">2026</span>
                                 </div>
                             </div>
                         </div>
                     </div>
-                    <p class="heading-03 text-secondary mb-4">Extending SMASH into Safety &amp; Surveillance</p>
+                    <p class="heading-03 text-secondary mb-4">Multimodal Reconstruction for Emergency Operations Analysis</p>
                     <p class="body-02 text-secondary mb-6">
-                        Impact Explorer top-up extending SMASH into the safety and surveillance domain.
-                        Applies MaskAnyone de-identification to sensitive operational video, enabling
-                        privacy-preserving analysis of footage from safety-critical environments. Findings feed back into
-                        SYNAPSIS benchmarking and community standards.
+                        <a href="https://vr-rr.nl/" target="_blank" rel="noopener noreferrer" class="cds-link">Brandweer Rotterdam-Rijnmond<svg class="icon inline-block ml-1" width="12" height="12" aria-hidden="true"><use href="#icon-launch"/></svg></a>
+                        currently deletes operational video every 28 days — a privacy necessity that also
+                        discards an enormous amount of analytic utility. SMASHFIRE builds the de-identification
+                        and archiving infrastructure that makes retention possible: maximising the analytic utility
+                        of footage that would otherwise be permanently deleted, by reconstructing speech, movement,
+                        drone feeds, and situational data streams into a multi-source evidential record.
+                        As extreme weather makes large-scale fires and floods a recurring reality across Europe,
+                        the approach is designed to transpose — with active interest from partners in Germany and beyond.
                     </p>
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
                         <div>
-                            <p class="label-01 mb-2">Focus Areas</p>
+                            <p class="label-01 mb-2">Analysis Capabilities</p>
                             <ul class="body-01 text-secondary space-y-1">
-                                <li>Surveillance video de-identification</li>
-                                <li>Safety-critical environment analytics</li>
-                                <li>MaskBench evaluation in operational settings</li>
-                                <li>Cross-domain masking standards</li>
+                                <li>Speech &amp; communication pattern reconstruction</li>
+                                <li>Fire spread detection via computer vision</li>
+                                <li>Missing persons detection from UAV/drone footage</li>
+                                <li>GRIP-1 command protocol compliance detection</li>
+                                <li>Stress-consistent movement signatures</li>
                             </ul>
                         </div>
                         <div>
-                            <p class="label-01 mb-2">Relation to SYNAPSIS</p>
+                            <p class="label-01 mb-2">Privacy &amp; Wellbeing Layer</p>
                             <ul class="body-01 text-secondary space-y-1">
-                                <li>Shared MaskAnyone infrastructure</li>
-                                <li>Benchmark findings feed SYNAPSIS WP2</li>
-                                <li>Shared bibliography &amp; Ponyland compute</li>
+                                <li>MaskAnyone masking of sensitive scenes in operational footage</li>
+                                <li>Protects UAV/drone operators from PTSD exposure</li>
+                                <li>Map rather than measurement device — partial, auditable, revisable</li>
+                                <li>Built on SYNAPSIS FAIR data infrastructure</li>
                             </ul>
                         </div>
                     </div>
                     <div class="flex flex-wrap gap-2 mb-4">
-                        <span class="cds-tag tag-blue">Privacy Tech</span>
-                        <span class="cds-tag tag-teal">Computer Vision</span>
-                        <span class="cds-tag tag-purple">Safety</span>
-                        <span class="cds-tag tag-gray">Surveillance</span>
+                        <span class="cds-tag tag-blue">Emergency Services</span>
+                        <span class="cds-tag tag-teal">Multimodal Reconstruction</span>
+                        <span class="cds-tag tag-purple">Crisis Informatics</span>
+                        <span class="cds-tag tag-gray">Privacy-Preserving</span>
+                        <span class="cds-tag tag-teal">Climate Resilience</span>
                     </div>
                     <p class="body-01 text-secondary">
-                        Collaboration: Tilburg University &middot; PI: Wim Pouw
+                        Partner: <a href="https://vr-rr.nl/" target="_blank" rel="noopener noreferrer" class="cds-link">Brandweer Rotterdam-Rijnmond<svg class="icon inline-block ml-1" width="12" height="12" aria-hidden="true"><use href="#icon-launch"/></svg></a> &middot; Co-PI: Wim Pouw (Tilburg University)
                     </p>
                 </article>
 
@@ -734,7 +880,7 @@
                         <div class="flex-1">
                             <div class="flex flex-col md:flex-row md:items-center md:justify-between">
                                 <h3 class="heading-04 font-semibold">REDES</h3>
-                                <div class="flex gap-2 mt-2 md:mt-0">
+                                <div class="flex flex-wrap gap-2 mt-2 md:mt-0">
                                     <span class="cds-tag tag-blue">TSHD Seed Money &middot; &euro;20K</span>
                                     <span class="cds-tag tag-gray">2026</span>
                                 </div>
@@ -784,7 +930,7 @@
                         <div class="flex-1">
                             <div class="flex flex-col md:flex-row md:items-center md:justify-between">
                                 <h3 class="heading-04 font-semibold">EnvisionBOX Object Annotator</h3>
-                                <div class="flex gap-2 mt-2 md:mt-0">
+                                <div class="flex flex-wrap gap-2 mt-2 md:mt-0">
                                     <span class="cds-tag tag-blue">Donders Cross-Centre &middot; &euro;10K</span>
                                     <span class="cds-tag tag-gray">2026</span>
                                 </div>
@@ -842,7 +988,7 @@
                         <div class="flex-1">
                             <div class="flex flex-col md:flex-row md:items-center md:justify-between">
                                 <h3 class="heading-04 font-semibold">EnvisionBOX</h3>
-                                <div class="flex gap-2 mt-2 md:mt-0">
+                                <div class="flex flex-wrap gap-2 mt-2 md:mt-0">
                                     <span class="cds-tag tag-blue">Core Team Lead</span>
                                     <span class="cds-tag tag-gray">Ongoing</span>
                                 </div>
@@ -897,50 +1043,7 @@
             <div class="max-w-screen-xl mx-auto px-4 lg:px-8">
                 <p class="label-01 mb-2">Open Source</p>
                 <h2 class="heading-05 mb-10">Tools / Workflows</h2>
-                <div class="space-y-0 border-top-subtle">
-                    <article class="pub-row flex gap-4">
-                        <svg class="pictogram mt-1" aria-hidden="true"><use href="#picto-network"/></svg>
-                        <div class="flex-1">
-                            <div class="flex flex-col md:flex-row md:items-start md:justify-between mb-2">
-                                <h3 class="heading-03 font-medium">MaskBench Challenge — EnvisionBOX</h3>
-                                <span class="cds-tag tag-teal mt-1 md:mt-0">In Preparation &middot; 2026</span>
-                            </div>
-                            <p class="body-01 text-secondary mb-3">Open benchmark for co-speech gesture classification using anonymized kinematic pose data from 7 multilingual corpora (32,575 clips, 150+ speakers, 4 languages). Corpus approvals complete; training data release targeting Q3 2026.</p>
-                            <div class="flex flex-wrap gap-2 mb-3">
-                                <span class="cds-tag tag-blue">Gesture Recognition</span>
-                                <span class="cds-tag tag-teal">Benchmarking</span>
-                                <span class="cds-tag tag-purple">Multimodal</span>
-                                <span class="cds-tag tag-gray">Open Data</span>
-                            </div>
-                            <a href="https://github.com/babajideowoyele/envision-gesture-challenge" target="_blank" rel="noopener noreferrer" class="cds-link body-01">
-                                GitHub<svg class="icon inline-block ml-1" width="12" height="12" aria-hidden="true"><use href="#icon-launch"/></svg>
-                            </a>
-                        </div>
-                    </article>
-                    <article class="pub-row flex gap-4">
-                        <svg class="pictogram mt-1" aria-hidden="true"><use href="#picto-cube"/></svg>
-                        <div class="flex-1">
-                            <div class="flex flex-col md:flex-row md:items-start md:justify-between mb-2">
-                                <h3 class="heading-03 font-medium">EnvisionBOX Object Annotator</h3>
-                                <span class="cds-tag tag-teal mt-1 md:mt-0">2026</span>
-                            </div>
-                            <p class="body-01 text-secondary mb-3">Open annotation tool for objects in multimodal interaction video corpora. Enables frame-level labelling and tracking of objects across gesture, action, and communication studies — bridging raw video capture and kinematic analysis in the EnvisionBOX ecosystem.</p>
-                            <div class="flex flex-wrap gap-2 mb-3">
-                                <span class="cds-tag tag-blue">Computer Vision</span>
-                                <span class="cds-tag tag-teal">Annotation</span>
-                                <span class="cds-tag tag-purple">Open Source</span>
-                                <span class="cds-tag tag-gray">Donders Cross-Centre</span>
-                            </div>
-                            <div class="flex flex-wrap gap-x-4 gap-y-1">
-                                <a href="https://envisionbox.org/embedded_EnvisionObjectAnnotator.html" target="_blank" rel="noopener noreferrer" class="cds-link body-01">
-                                    Project page<svg class="icon inline-block ml-1" width="12" height="12" aria-hidden="true"><use href="#icon-launch"/></svg>
-                                </a>
-                                <a href="https://github.com/levankhaduri/EnvisionObjectAnnotator" target="_blank" rel="noopener noreferrer" class="cds-link body-01">
-                                    GitHub<svg class="icon inline-block ml-1" width="12" height="12" aria-hidden="true"><use href="#icon-launch"/></svg>
-                                </a>
-                            </div>
-                        </div>
-                    </article>
+                <div class="border-top-subtle">
                     <article class="pub-row flex gap-4">
                         <svg class="pictogram mt-1" aria-hidden="true"><use href="#picto-search"/></svg>
                         <div class="flex-1">
@@ -966,7 +1069,7 @@
                                 <h3 class="heading-03 font-medium">MaskAnyone Toolkit</h3>
                                 <span class="cds-tag tag-gray mt-1 md:mt-0">2024</span>
                             </div>
-                            <p class="body-01 text-secondary mb-3">Privacy-preserving strategies for audio-visual data archiving that balance open science with personal data protection.</p>
+                            <p class="body-01 text-secondary mb-3">Four masking strategies — each a different point on the privacy–analytic utility spectrum. The key finding: masking is not only a tradeoff. In cluttered scenes, contour and solid fill overlays reduce visual noise enough that pose estimation and scene reconstruction actually <em>improve</em> — privacy and analytic quality as complements, not competitors. Blur and pixelation protect identity most aggressively at higher utility cost; contour overlays preserve the kinematic and gestural structure that behavioural analysis depends on.</p>
                             <div class="grid grid-cols-4 gap-1 mb-3">
                                 <figure class="m-0">
                                     <img src="assets/screenshots/maskanyone-blur-demo.jpg" alt="Blur" class="w-full border-token" style="height:90px;object-fit:cover;" loading="lazy">
@@ -1002,7 +1105,7 @@
                                 <h3 class="heading-03 font-medium">MaskBench</h3>
                                 <span class="cds-tag tag-gray mt-1 md:mt-0">2025</span>
                             </div>
-                            <p class="body-01 text-secondary mb-3">Comprehensive benchmark framework for evaluating 2D pose estimators under privacy-preserving masking strategies including blurring, pixelation, and contour overlays. With Tim Riedel, Zainab Zafari, Sharjeel Shaikh, Wim Pouw, Gerard de Melo.</p>
+                            <p class="body-01 text-secondary mb-3">Benchmark framework that quantifies how masking affects analytic utility — pose estimation accuracy, kinematic fidelity, gesture timing. The evidence shows that certain strategies don't merely preserve utility: they improve it, as contour and solid fill overlays reduce visual clutter that otherwise degrades pose estimators and scene reconstruction. Gives researchers an evidence base for strategy selection. With Tim Riedel, Zainab Zafari, Sharjeel Shaikh, Wim Pouw, Gerard de Melo.</p>
                             <img src="assets/screenshots/maskbench-workflow.png" alt="MaskBench system architecture: Dataset, Inference Engine, Evaluator, Visualizer pipeline" class="w-full border-token mb-3" style="max-height:180px;object-fit:contain;background:#f4f4f4;" loading="lazy">
                             <div class="flex flex-wrap gap-2 mb-3">
                                 <span class="cds-tag tag-blue">Benchmarking</span>
@@ -1140,8 +1243,8 @@
                         <svg style="width:20px;height:20px;min-width:20px;fill:var(--cds-icon-secondary);margin-top:2px;" aria-hidden="true"><use href="#picto-chip"/></svg>
                         <div class="flex-1">
                             <h3 class="heading-03 font-medium mb-1">MaskBench Challenge: An EnvisionBOX Benchmark for Co-Speech Gesture Detection</h3>
-                            <p class="body-01 text-secondary mb-2">In preparation &middot; 2026 &middot; with Wim Pouw, Gerard de Melo, James Trujillo, Sharjeel Shaikh &middot; <a href="https://github.com/babajideowoyele/smash-ssh" target="_blank" rel="noopener noreferrer" class="cds-link">GitHub<svg class="icon inline-block ml-1" width="12" height="12" aria-hidden="true"><use href="#icon-launch"/></svg></a></p>
-                            <p class="body-01 text-secondary">Multi-corpus benchmark for co-speech gesture detection using privacy-preserving kinematic extraction across 7 multilingual corpora, addressing the fragmentation problem in gesture research through a shared evaluation framework.</p>
+                            <p class="body-01 text-secondary mb-2">In preparation &middot; 2026 &middot; with Wim Pouw, Gerard de Melo, James Trujillo, Sharjeel Shaikh &middot; <a href="https://github.com/babajideowoyele/envision-gesture-challenge" target="_blank" rel="noopener noreferrer" class="cds-link">Challenge repo<svg class="icon inline-block ml-1" width="12" height="12" aria-hidden="true"><use href="#icon-launch"/></svg></a> &middot; <a href="https://github.com/babajideowoyele/smash-ssh" target="_blank" rel="noopener noreferrer" class="cds-link">GitHub<svg class="icon inline-block ml-1" width="12" height="12" aria-hidden="true"><use href="#icon-launch"/></svg></a></p>
+                            <p class="body-01 text-secondary">Multi-corpus benchmark for co-speech gesture detection using anonymized kinematic pose data across 7 multilingual corpora (32,575 clips, 150+ speakers, 4 languages), addressing the fragmentation problem in gesture research through a shared evaluation framework. Corpus approvals complete; training data release targeting Q3 2026.</p>
                         </div>
                     </article>
 
@@ -1352,6 +1455,8 @@
 
     <script>
         // ── Theme toggle ──
+        // The theme itself is applied by the inline script in <head>, before first
+        // paint. This only keeps the button's icon and label in sync.
         const themeToggle = document.getElementById('theme-toggle');
         const themeIcon = document.getElementById('theme-icon');
         const html = document.documentElement;
@@ -1359,26 +1464,17 @@
         function setTheme(theme) {
             html.setAttribute('data-theme', theme);
             localStorage.setItem('theme', theme);
-            const useEl = themeIcon.querySelector('use');
-            useEl.setAttribute('href', theme === 'dark' ? '#icon-sun' : '#icon-moon');
+            themeIcon.querySelector('use')
+                .setAttribute('href', theme === 'dark' ? '#icon-sun' : '#icon-moon');
             themeToggle.setAttribute('aria-label',
                 theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'
             );
         }
 
-        // Initialize: default to light, override with saved or system pref
-        const saved = localStorage.getItem('theme');
-        if (saved) {
-            setTheme(saved);
-        } else if (window.matchMedia('(prefers-color-scheme: dark)').matches) {
-            setTheme('dark');
-        } else {
-            setTheme('light');
-        }
+        setTheme(html.getAttribute('data-theme'));
 
         themeToggle.addEventListener('click', () => {
-            const current = html.getAttribute('data-theme');
-            setTheme(current === 'dark' ? 'light' : 'dark');
+            setTheme(html.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
         });
 
         // ── Mobile menu ──
